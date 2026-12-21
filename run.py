@@ -21,7 +21,6 @@ def main():
     ap.add_argument('--frames', type=int, help='number of output frames (default: total_frames of the config)')
     ap.add_argument('--out', help='output directory (default: logs/<example>)')
     ap.add_argument('--mem-gb', type=float, help='GPU memory pre-allocated by Taichi (default: device_memory_GB of the config)')
-    ap.add_argument('--seed', type=int, help='seed of the Python and NumPy random number generators')
     ap.add_argument('--save-state', action='store_true', help='save the final velocity, wave function and smoke to <out>/final_state.npz')
     args = ap.parse_args()
     if args.list or args.example is None:
@@ -30,12 +29,6 @@ def main():
         return
     if args.example not in names:
         ap.error(f'unknown example {args.example!r}; see --list')
-
-    if args.seed is not None:
-        import random
-        import numpy
-        random.seed(args.seed)
-        numpy.random.seed(args.seed)
 
     config = os.path.join(CONFIGS, args.example + '.py')
     out = os.path.abspath(args.out or os.path.join('logs', args.example))

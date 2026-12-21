@@ -1,10 +1,9 @@
 # Clebsch Gauge Fluid on Particle Flow Maps
 
-Code for the examples of
+Official code for **Clebsch Gauge Fluid on Particle Flow Maps** (ACM Transactions on Graphics, SIGGRAPH 2025)
+by Zhiqi Li, Candong Lin, Duowen Chen, Xinyi Zhou, Shiying Xiong and Bo Zhu.
 
-> Zhiqi Li, Candong Lin, Duowen Chen, Xinyi Zhou, Shiying Xiong, Bo Zhu.
-> **Clebsch Gauge Fluid on Particle Flow Maps.** ACM Transactions on Graphics (SIGGRAPH 2025).
-> [Project page](https://pearseven.github.io/PFMClebschProject/) · [Paper](https://shiyingxiong.github.io/proj/ClebschPFM/ClebschPFM.pdf) · [Video](https://www.youtube.com/watch?v=U0iTO8tfRK0) · DOI [10.1145/3731194](https://doi.org/10.1145/3731194)
+[Paper](https://shiyingxiong.github.io/proj/ClebschPFM/ClebschPFM.pdf) · [Project page](https://pearseven.github.io/PFMClebschProject/) · [Video](https://www.youtube.com/watch?v=U0iTO8tfRK0) · [DOI](https://doi.org/10.1145/3731194)
 
 The solver advects the wave function (Clebsch variables) on particle flow maps, carries its gradient along
 the flow map, and converts it to an incompressible velocity on a MAC grid. It is written in
@@ -69,6 +68,7 @@ python run.py --list                             # names of all examples
 python run.py four_vortex_64 --frames 100        # stop after 100 output frames
 python run.py four_vortex_64 --out out/fv64      # choose the output directory
 python run.py kh_64 --mem-gb 12                  # GPU memory pre-allocated by Taichi
+python run.py kh_64 --save-state                 # also write the final fields to <out>/final_state.npz
 ```
 
 "GPU memory" is the memory an example needs with the default settings; most of it is the pool Taichi
@@ -83,6 +83,7 @@ pre-allocates (`device_memory_GB` in the config, `--mem-gb` on the command line)
 | `ckpts/smoke_numpy_N.npy` | RGBA smoke on the grid |
 | `vort_2D/`, `smoke_2D/` | images of the middle slice |
 | `config.py` | copy of the config |
+| `final_state.npz` | velocity components `u_x`, `u_y`, `u_z`, `wave_grid` and `smoke` of the last frame (only with `--save-state`) |
 
 The `.vti` / `.vtu` files open as a time series in [ParaView](https://www.paraview.org/) or Houdini. To read
 a frame in Python:

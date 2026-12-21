@@ -205,7 +205,6 @@ class MGPCG:
         self.reduce(self.z[0], self.r[0])
         old_zTr = self.sum[None]
         it = 0
-        start_t = time.time()
         while max_iters == -1 or it < max_iters:
             self.compute_Ap()
             self.reduce(self.p, self.Ap)
@@ -218,8 +217,6 @@ class MGPCG:
             if verbose:
                 print(f'iter {it}, |residual|_2={math.sqrt(rTr)}')
             if rTr < tol:
-                end_t = time.time()
-                print('[MGPCG] Converged at iter: ', it, ' with final error: ', math.sqrt(rTr), ' using time: ', end_t - start_t)
                 return
             if all_neumann:
                 self.recenter(self.r[0])
@@ -233,8 +230,6 @@ class MGPCG:
             self.update_p()
             old_zTr = new_zTr
             it += 1
-        end_t = time.time()
-        print('[MGPCG] Return without converging at iter: ', it, ' with final error: ', math.sqrt(rTr), ' using time: ', end_t - start_t)
 
 class MGPCG_3_Moving_solid(MGPCG):
 

@@ -47,4 +47,3 @@ def wave2velocity4(wave_x1: ti.template(), wave_x2: ti.template(), wave_y1: ti.t
     for (i, j, k) in u_z:
         u_z[i, j, k] = h * arg(wave_mul(wave_z2[i, j, k], wave_z1[i, j, k])) / sdx
         ti.atomic_max(max_speed[None], abs(u_z[i, j, k]))
-    print('max value of speed is:', max_speed[None], 2 * 3.14 * h / sdx)

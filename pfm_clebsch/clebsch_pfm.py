@@ -379,24 +379,18 @@ def main(from_frame=0):
         jj = i % reinit_every_smoke
         i_next = i + 1
         j_next = i_next % reinit_every
-        print('[Simulate] Running step: ', i, ' / substep: ', j)
         calc_max_speed(u_x, u_y, u_z)
         curr_dt = CFL * dx / max_speed[None]
-        print(curr_dt, 'curr_dt ')
         if save_frame_each_step:
             output_frame = True
             frame_idx += 1
         elif sub_t + curr_dt >= visualize_dt:
             curr_dt = visualize_dt - sub_t
             sub_t = 0.0
-            if frame_idx <= total_steps - 1:
-                print(f'frame execution time: {frame_times[frame_idx]:.6f} seconds')
             frame_idx += 1
             output_frame = True
-            print(f'Visualized frame {frame_idx}')
         else:
             sub_t += curr_dt
-            print(f'Visualize time {sub_t}/{visualize_dt}')
             output_frame = False
         if jj == 0:
             init_particles_pos_uniform(particles_smoke_pos, X, res_x, res_y, particles_per_cell, dx, particles_per_cell_axis, dist_between_neighbor)
@@ -405,7 +399,6 @@ def main(from_frame=0):
             reset_T_to_identity(T_x_grad_smoke, T_y_grad_smoke, T_z_grad_smoke)
             ikk = i
         if j == 0:
-            print('[Simulate] Reinitializing the flow map for the: ', num_reinits, ' time!')
             if reinit_particle_pos or i == 0:
                 init_particles_pos_uniform(particles_pos, X, res_x, res_y, particles_per_cell, dx, particles_per_cell_axis, dist_between_neighbor)
                 ik = i
@@ -449,17 +442,14 @@ def main(from_frame=0):
         solver.Poisson_out_p(u_x, u_y, u_z, phi_grid, dx)
         end_time = time.time()
         frame_time = end_time - start_time
-        print(f'step execution time: {frame_time:.6f} seconds')
         if frame_idx <= total_steps - 1:
             frame_times[frame_idx] += frame_time
-        print('[Simulate] Done with step: ', i, ' / substep: ', j, '\n', flush=True)
         if output_frame:
             get_central_vector(u_x, u_y, u_z, u)
             curl(u, w, dx)
             w_numpy = w.to_numpy()
             w_norm = np.linalg.norm(w_numpy, axis=-1)
             u_numpy = u.to_numpy()
-            print('-------------------------------', u_numpy.shape)
             u_norm = np.linalg.norm(u_numpy, axis=-1)
             write_field(w_norm[:, :, res_z // 2], vort2dir, frame_idx, vmin=w_min, vmax=w_max)
             smoke_numpy = smoke.to_numpy()
@@ -471,7 +461,7 @@ def main(from_frame=0):
                 np.save(os.path.join(ckptdir, 'smoke_numpy_' + str(frame_idx)), smoke_numpy)
                 if save_particle_pos_numpy:
                     np.save(os.path.join(ckptdir, 'particles_pos_numpy_' + str(frame_idx)), particles_pos.to_numpy())
-            print('[Simulate] Finished frame: ', frame_idx, ' in ', i - last_output_substep, 'substeps \n\n')
+            print(f'frame {frame_idx}: {i - last_output_substep} substeps', flush=True)
             last_output_substep = i
             if frame_idx >= total_frames:
                 frame_time_dir = 'frame_time'

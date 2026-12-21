@@ -43,9 +43,6 @@ def load_model(model_name, boundary_mask, solid_model_mask, dx, verbose=True):
     (max_x, min_x) = (np.max(v[:, 0]), np.min(v[:, 0]))
     (max_y, min_y) = (np.max(v[:, 1]), np.min(v[:, 1]))
     (max_z, min_z) = (np.max(v[:, 2]), np.min(v[:, 2]))
-    if verbose:
-        print(max_x, min_x, max_y, min_y, max_z, min_z)
-        print('shape of vertex array', v.shape, 'shape of face array', f.shape)
     ratio_y = (max_y - min_y) / (max_z - min_z)
     ratio_x = (max_x - min_x) / (max_z - min_z)
     v[:, 0] = ((v[:, 0] - min_x) / (max_x - min_x) - 0.5) * ratio_x
